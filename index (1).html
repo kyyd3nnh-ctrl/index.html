@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StudyAI — Ruang belajarmu</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d0b18;--card:#151226;--card2:#1d1933;--line:#2c2749;--text:#f3f0ff;--muted:#a09ac0;--lav:#b8a2ff;--sky:#8fb4ff;--ok:#6fe3b4;--bad:#ff8fa3}
+*{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0d0b18;z-index:10}
+body{margin:0;background:radial-gradient(700px 420px at 90% -5%,#3a2468 0,transparent 65%),radial-gradient(600px 380px at -10% 30%,#142a55 0,transparent 60%),var(--bg);color:var(--text);font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,5vw,56px);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#0d0b18d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.5px}.brand b{background:linear-gradient(100deg,var(--lav),var(--sky));-webkit-background-clip:text;color:transparent}
+.pill{font-size:12px;color:var(--lav);border:1px solid #4b3d7a;border-radius:99px;padding:4px 12px}
+main{max-width:980px;margin:0 auto;padding:30px 18px 60px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 10px;letter-spacing:-1px}.hero p{color:var(--muted);max-width:560px;margin:0 0 26px}
+.stack{display:grid;gap:18px}
+.card{background:linear-gradient(150deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h2{margin:0 0 4px;font-size:19px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.warn{background:#2a2117;border:1px solid #6d5129;color:#ffe0a8;border-radius:12px;padding:10px 13px;font-size:12px;margin-bottom:14px}
+.drop{display:block;border:1.5px dashed #5d4f8d;background:#171330;border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s}.drop:hover{border-color:var(--lav);background:#1c1740}
+.drop strong{display:block}.drop small{color:var(--muted)}input[type=file]{display:none}
+.status{font-size:12px;color:var(--muted);margin-top:9px}
+label.t{display:block;font-size:13px;font-weight:700;margin:18px 0 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#221d3d;border:1px solid #3a3363;color:var(--text);padding:8px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:linear-gradient(100deg,#b8a2ff,#8fb4ff);color:#171030;border-color:transparent;font-weight:700}
+select,textarea{width:100%;border:1px solid var(--line);background:#100d20;color:var(--text);padding:12px;border-radius:12px;font:inherit}textarea{min-height:80px;resize:vertical}
+.btn{border:0;border-radius:13px;padding:12px 20px;background:linear-gradient(100deg,#b8a2ff,#8fb4ff);color:#171030;font:inherit;font-weight:800;cursor:pointer}
+.btn.ghost{background:#26213f;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* quiz */
+.q{padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.q .qt{font-weight:700;margin-bottom:14px}
+.opt{display:flex;align-items:center;gap:12px;padding:11px 14px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:#120f24}
+.opt:hover{border-color:#5d4f8d}.opt input{display:none}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid #6b5ea6;flex:none;display:grid;place-items:center}
+.opt input:checked+.dot{border-color:var(--lav)}.opt input:checked+.dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--lav)}
+.opt.ok{border-color:var(--ok);background:#12281f}.opt.bad{border-color:var(--bad);background:#2d1520}
+.opt.locked{cursor:default}
+.result{text-align:center;padding:24px 10px}.score{font-size:64px;font-weight:800;letter-spacing:-2px;background:linear-gradient(100deg,var(--lav),var(--sky));-webkit-background-clip:text;color:transparent}
+.note{background:#120f24;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px;margin-top:10px}
+.note.g{border-color:#2f6b55}
+.solve{background:#fff;color:#111;border-radius:14px;padding:12px 16px;margin-top:12px;overflow-x:auto}
+.solve .katex{font-size:1.2em}.solve .step{padding:6px 0;text-align:center}.solve .final{border-top:1.5px solid #ddd;margin-top:6px;padding-top:8px}
+.ans{font-size:18px;font-weight:800;margin:4px 0 0}
+.thumb{max-width:220px;max-height:180px;border-radius:12px;margin-top:12px;display:none;border:1px solid var(--line)}
+@media(max-width:600px){.card{padding:18px}}
+math{font-size:1.2em}.solve math{color:#111}
+.h{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#120f24}.h summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.h summary::-webkit-details-marker{display:none}.h summary img{width:44px;height:44px;object-fit:cover;border-radius:8px}.h small{display:block;color:var(--muted)}
+.b{max-width:92%;padding:10px 14px;border-radius:16px;margin:10px 0;overflow-x:auto}.b.u{margin-left:auto;background:linear-gradient(100deg,#6e57c9,#4b6fcf)}.b.u img{display:block;max-width:140px;border-radius:10px;margin-bottom:6px}.b.a{background:#120f24;border:1px solid var(--line)}.b.a p{margin:0 0 8px}.b.a ul{margin:4px 0 8px;padding-left:20px}.mb{overflow-x:auto;padding:4px 0}.cp{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:0}code{background:#241f40;padding:1px 6px;border-radius:6px}
+.composer{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.composer textarea{min-height:46px;max-height:140px}.ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#26213f;border:1px solid var(--line);cursor:pointer;flex:none}
+.hr{display:flex;gap:10px;align-items:center;justify-content:space-between}.ht{cursor:pointer;flex:1;min-width:0}.ht small{display:block;color:var(--muted)}.ht b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#2b2548;border:1px solid #5d4f8d;border-radius:99px;padding:8px 8px 8px 18px;z-index:20;font-size:13px}#toast button{margin-left:10px;border:0;border-radius:99px;padding:6px 14px;background:var(--lav);color:#171030;font:inherit;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="brand">Study<b>AI</b></div></header>
+<main>
+<section class="hero"><h1>Belajar lebih terarah, mulai dari materimu.</h1><p>Unggah materi sekali, kerjakan latihan soal, lalu tanyakan apa saja ke Study Assistant — cukup dengan foto.</p></section>
+<div class="stack">
+
+<section class="card">
+ <h2>Model AI</h2><p class="sub">Pilih model dan kecepatan. Pilihanmu diingat di perangkat ini.</p>
+ <div class="chips" id="mChips"></div><div class="chips" id="kChips" style="margin-top:10px"></div>
+</section>
+
+<section class="card">
+ <h2>Materi belajar</h2><p class="sub">Unggah PDF, TXT, atau DOCX untuk membuat latihan soal.</p>
+ <div class="warn"><strong>Soal buatan AI belum tentu 100% akurat.</strong> Periksa kembali soal dan jawabannya dengan materi sumber.</div>
+ <label class="drop" for="material"><div style="font-size:26px">↥</div><strong id="fileLabel">Klik untuk upload materi</strong><small>PDF, TXT, DOCX</small></label>
+ <input id="material" type="file" accept=".pdf,.txt,.docx">
+ <div class="status" id="fileStatus">Belum ada materi yang dipilih.</div>
+</section>
+
+<section class="card">
+ <h2>Latihan soal</h2><p class="sub">Atur soal, kerjakan, lalu tekan Selesai untuk melihat nilaimu.</p>
+ <label class="t" style="margin-top:0">Jumlah soal</label>
+ <div class="chips" id="countChips"></div>
+ <label class="t">Jenis soal</label>
+ <select id="kind"><option>Pilihan ganda</option><option>Esai</option><option>Campuran</option></select>
+ <label class="t">Tingkat kesulitan</label>
+ <div class="chips" id="diffChips"></div>
+ <div class="row" style="margin-top:20px"><button class="btn" id="makeQuiz">Buat latihan soal</button></div>
+ <div class="status" id="quizProgress" aria-live="polite"></div>
+ <div id="quizBox" style="display:none;margin-top:10px"></div>
+</section>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><div><h2>Study Assistant</h2><p class="sub" style="margin:0">Tanya apa saja. Kirim foto soal, AI langsung menjawab.</p></div><button class="btn ghost" id="newChat" type="button">+ Chat baru</button></div>
+ <div id="thread" style="margin-top:10px"></div><div class="status" id="chatErr" style="color:var(--bad)"></div>
+ <img id="thumb" class="thumb" alt="Foto yang akan dikirim">
+ <div class="composer"><label class="ic" for="camInput" title="Kamera">📷</label><label class="ic" for="galInput" title="Foto">🖼</label><textarea id="question" rows="1" placeholder="Tulis pertanyaan… atau kirim foto saja"></textarea><button class="btn" id="ask" type="button">Kirim</button></div>
+ <input id="camInput" type="file" accept="image/*" capture="environment"><input id="galInput" type="file" accept="image/png,image/jpeg,image/webp">
+</section>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><div><h2>Riwayat</h2><p class="sub" style="margin:0">Tersimpan di perangkat ini. Ketuk judul untuk membuka.</p></div><button class="btn ghost" id="histClear" type="button" style="display:none">Hapus semua</button></div>
+ <div id="hist" style="margin-top:14px"></div>
+</section>
+
+</div>
+</main>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let extracted='',count='pdf',diff='Sedang',quiz=[],img=null;
+
+/* chips */
+function chips(el,items,cur,cb){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.className='chip'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>{[...el.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(v)};el.append(b)})}
+chips($('countChips'),[['pdf','Ikuti PDF'],...[5,10,15,20,25,30,35,40,50].map(n=>[String(n),String(n)])],'pdf',v=>count=v);
+chips($('diffChips'),['Mudah','Sedang','Susah'].map(x=>[x,x]),'Sedang',v=>diff=v);
+
+/* helpers */
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function kx(t,d){try{return window.katex?katex.renderToString(t,{displayMode:!!d,throwOnError:false,output:'mathml'}):esc(t)}catch{return esc(t)}}
+function tex(s){return String(s??'').split(/(\$[^$]+\$)/).map(p=>/^\$[^$]+\$$/.test(p)?kx(p.slice(1,-1)):esc(p)).join('')}
+function steps(arr){if(!arr||!arr.length)return'';return '<div class="solve">'+arr.map((s,i)=>`<div class="step${i===arr.length-1?' final':''}">${kx(String(s).replace(/^\$+|\$+$/g,''),true)}</div>`).join('')+'</div>'}
+function parseJSON(t){t=String(t).replace(/```json|```/g,'');const a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));if(a<0||b<a)throw 0;return JSON.parse(t.slice(a,b+1))}
+const SYS_Q='Kamu adalah pembuat soal dan asisten belajar berbahasa Indonesia. Utamakan akurasi: hitung ulang, jangan mengarang fakta. Jika diminta JSON, balas hanya JSON valid.';
+const SYS_C='Kamu adalah Study Assistant berbahasa Indonesia. Utamakan akurasi di atas segalanya: periksa ulang setiap perhitungan, baca foto dengan teliti, dan jika sesuatu tidak terbaca, ambigu, atau kamu tidak yakin, katakan terus terang, jangan menebak atau mengarang fakta. Jawab singkat dan jelas. Untuk soal hitungan, tulis langkah ringkas sampai hasil akhir dengan rumus LaTeX ($...$ inline, $$...$$ untuk baris sendiri), lalu tulis **Jawaban:** singkat di akhir.';
+let cfg={m:'claude-opus-5-5',k:'cepat'};try{Object.assign(cfg,JSON.parse(localStorage.getItem('sai_cfg')||'{}'))}catch{}
+const svCfg=()=>{try{localStorage.setItem('sai_cfg',JSON.stringify(cfg))}catch{}};
+chips($('mChips'),[['claude-opus-5-5','Claude Opus 5.5'],['claude-sonnet-5-5','Sonnet 5.5 (lebih cepat)'],['claude-haiku-5-5','Haiku 5.5 (tercepat)']],cfg.m,v=>{cfg.m=v;svCfg()});
+chips($('kChips'),[['cepat','⚡ Cepat'],['teliti','🎯 Teliti (periksa ulang)']],cfg.k,v=>{cfg.k=v;svCfg()});
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok({mimeType:f.type||'image/jpeg',data:String(r.result).split(',')[1]});r.onerror=no;r.readAsDataURL(f)});
+async function stream(o){
+ let r;
+ try{r=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:cfg.m,system:o.system,messages:o.messages,big:!!o.big}),signal:o.signal})}
+ catch(e){if(e.name==='AbortError')throw e;throw new Error('Tidak bisa terhubung ke server. Periksa koneksi internetmu.')}
+ if(!r.ok||!(r.headers.get('content-type')||'').includes('event-stream')){
+  let d;try{d=await r.json()}catch{throw new Error(r.status===404?'Fungsi AI tidak ditemukan (404). Pastikan netlify/functions/ai.mjs ikut ter-deploy.':'Server membalas dengan format tak dikenal.')}
+  throw new Error(d.error||'Layanan AI sedang bermasalah.')}
+ const rd=r.body.getReader(),dec=new TextDecoder();let buf='',txt='',cut=false,err='';
+ for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith('data:'))continue;
+   let e;try{e=JSON.parse(line.slice(5))}catch{continue}
+   if(e.type==='content_block_delta'&&e.delta&&e.delta.type==='text_delta'){txt+=e.delta.text;o.onDelta&&o.onDelta(txt)}
+   else if(e.type==='message_delta'&&e.delta&&e.delta.stop_reason==='max_tokens')cut=true;
+   else if(e.type==='error')err=(e.error&&e.error.message)||'AI error'}}
+ if(err&&!txt)throw new Error(err);
+ return{text:txt,cut}}
+const U=t=>[{role:'user',content:[{type:'text',text:t}]}];
+async function callAI(task,prompt){
+ const ctx=task==='quiz'?'MATERI SUMBER:\n'+extracted.slice(0,60000)+'\n\n':'';
+ const first=(await stream({system:SYS_Q,messages:U(ctx+prompt),big:task==='quiz'})).text;
+ if(task!=='quiz'||cfg.k!=='teliti')return first;
+ try{const v=(await stream({system:SYS_Q,big:true,messages:U(ctx+'Berikut soal buatan AI (JSON). Periksa SETIAP soal terhadap materi: pastikan hanya satu jawaban benar, kunci benar, hitungan dihitung ulang, dan tidak ada fakta di luar materi. Perbaiki atau ganti soal yang bermasalah. Balas HANYA JSON array dengan format yang sama.\n\n'+first)})).text;parseJSON(v);return v}catch{return first}}
+
+/* material upload */
+function load(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
+$('material').onchange=async e=>{
+ const f=e.target.files[0];extracted='';if(!f)return;$('fileLabel').textContent=f.name;$('fileStatus').textContent='Membaca materi…';
+ try{const n=f.name.toLowerCase();
+  if(n.endsWith('.txt'))extracted=await f.text();
+  else if(n.endsWith('.pdf')){if(!window.pdfjsLib){await load('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+   const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const p=[];for(let i=1;i<=pdf.numPages;i++){p.push((await(await pdf.getPage(i)).getTextContent()).items.map(x=>x.str).join(' '))}extracted=p.join('\n')}
+  else if(n.endsWith('.docx')){if(!window.mammoth)await load('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.7.2/mammoth.browser.min.js');extracted=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+  else throw new Error('Format belum didukung.');
+  $('fileStatus').textContent=`Materi siap · ${extracted.length.toLocaleString('id-ID')} karakter`}
+ catch(err){$('fileStatus').textContent='Gagal membaca file: '+err.message}};
+
+/* quiz generate */
+$('makeQuiz').onclick=async()=>{
+ const box=$('quizBox'),pr=$('quizProgress'),btn=$('makeQuiz');
+ if(!extracted.trim()){pr.textContent='Upload dan tunggu materi selesai dibaca dulu.';return}
+ btn.disabled=true;box.style.display='none';const t0=Date.now();
+ const tk=setInterval(()=>pr.textContent=`AI sedang menyusun dan memeriksa soal… ${Math.floor((Date.now()-t0)/1000)} detik`,1000);
+ const n=count==='pdf'?'sesuai isi materi (maksimal 50)':count;
+ const p=`Buat ${n} soal ${$('kind').value} tingkat ${diff} HANYA dari materi sumber. Balas HANYA dengan JSON array valid tanpa teks lain. Format tiap item: {"type":"mcq" atau "essay","q":"soal","options":["A","B","C","D"] (khusus mcq),"answer":indeks benar mulai 0 (mcq) atau kunci jawaban singkat (essay),"explain":"pembahasan singkat","steps":["langkah LaTeX"] (khusus soal hitungan/matematika, langkah singkat sampai hasil akhir; kosongkan jika bukan hitungan)}. Gunakan $...$ untuk rumus di dalam soal. Jangan mengarang fakta.`;
+ try{quiz=parseJSON(await callAI('quiz',p));if(!Array.isArray(quiz)||!quiz.length)throw 0;renderQuiz();pr.textContent=`Selesai dalam ${Math.floor((Date.now()-t0)/1000)} detik.`}
+ catch(e){pr.textContent=e instanceof Error?e.message:'AI tidak mengembalikan soal yang bisa dibaca. Coba generate lagi.'}
+ finally{clearInterval(tk);btn.disabled=false}};
+
+function renderQuiz(){
+ const box=$('quizBox');box.style.display='block';
+ box.innerHTML=quiz.map((q,i)=>`<div class="q" id="q${i}"><div class="qt">${i+1}. ${tex(q.q)}</div>`+
+  (q.type==='essay'?`<textarea id="e${i}" placeholder="Tulis jawabanmu…"></textarea>`:
+   (q.options||[]).map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}"><span class="dot"></span><span>${tex(o)}</span></label>`).join(''))+
+  `<div class="fb"></div></div>`).join('')+
+  `<div class="row" style="margin-top:18px"><button class="btn" id="finish">Selesai</button></div><div id="result"></div>`;
+ $('finish').onclick=finish;box.scrollIntoView({behavior:'smooth'})}
+
+async function finish(){
+ const btn=$('finish');btn.disabled=true;btn.textContent='Menilai…';
+ let pts=quiz.map(()=>0);const essays=[];
+ quiz.forEach((q,i)=>{if(q.type==='essay')essays.push({i,q:q.q,key:q.answer,user:($('e'+i)?.value||'').trim()});
+  else{const c=document.querySelector(`input[name=r${i}]:checked`);pts[i]=c&&+c.value===+q.answer?1:0}});
+ const ans=essays.filter(e=>e.user);
+ if(ans.length){try{const g=parseJSON(await callAI('grade',`Nilai jawaban esai berikut terhadap kuncinya. Balas HANYA JSON array [{"i":nomor indeks,"score":0 sampai 1}] : `+JSON.stringify(ans)));g.forEach(x=>{pts[x.i]=Math.max(0,Math.min(1,+x.score||0))})}catch{}}
+ const total=pts.reduce((a,b)=>a+b,0),pct=Math.round(total/quiz.length*100);
+ quiz.forEach((q,i)=>{const el=$('q'+i);el.querySelectorAll('input,textarea').forEach(x=>x.disabled=true);
+  if(q.type!=='essay'){el.querySelectorAll('.opt').forEach((o,j)=>{o.classList.add('locked');if(j===+q.answer)o.classList.add('ok');else if(o.querySelector('input').checked)o.classList.add('bad')})}
+  const key=q.type==='essay'?`<div class="note g"><b>Kunci:</b> ${tex(q.answer)}</div>`:'';
+  el.querySelector('.fb').innerHTML=key+(q.explain?`<div class="note">${tex(q.explain)}</div>`:'')+steps(q.steps)});
+ const lbl=pct>=85?'Luar biasa!':pct>=70?'Bagus, tinggal sedikit lagi':pct>=50?'Cukup, ayo ulangi materinya':'Perlu belajar lagi, kamu pasti bisa';
+ const nb=Number.isInteger(total)?total:total.toFixed(1);
+ $('result').innerHTML=`<div class="result"><div class="score">${pct}%</div><div>Benar ${nb} dari ${quiz.length} soal</div><div style="color:var(--muted);margin-top:4px">${lbl}</div></div>`;
+ btn.style.display='none';$('result').scrollIntoView({behavior:'smooth'})}
+
+/* assistant */
+const inline=q=>q.split(/(\$[^$\n]+\$)/).map(p=>/^\$[^$\n]+\$$/.test(p)?kx(p.slice(1,-1)):esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')).join('');
+function md(t){return String(t).split(/(\$\$[\s\S]+?\$\$)/).map(p=>/^\$\$[\s\S]+\$\$$/.test(p)?'<div class="mb">'+kx(p.slice(2,-2),true)+'</div>':p.split(/\n{2,}/).filter(x=>x.trim()).map(bk=>{const L=bk.split('\n');return L.every(l=>/^\s*([-*]|\d+\.)\s/.test(l))?'<ul>'+L.map(l=>'<li>'+inline(l.replace(/^\s*([-*]|\d+\.)\s/,''))+'</li>').join('')+'</ul>':'<p>'+L.map(inline).join('<br>')+'</p>'}).join('')).join('')}
+function thumbOf(f){return new Promise(ok=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,96/Math.max(i.width,i.height));c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.6))};i.onerror=()=>ok('');i.src=u})}
+const HK='sai_chats';
+const loadC=()=>{try{return JSON.parse(localStorage.getItem(HK)||'[]')}catch{return[]}};
+const saveC=c=>{try{localStorage.setItem(HK,JSON.stringify(c))}catch{try{localStorage.setItem(HK,JSON.stringify(c.map(h=>({...h,msgs:h.msgs.map(m=>({...m,th:''}))}))))}catch{}}};
+(function(){try{const o=JSON.parse(localStorage.getItem('sai_hist')||'[]');if(o.length){const c=loadC();o.forEach(x=>c.push({id:x.id,t:x.t,title:(x.q||'Soal dari foto').slice(0,60),msgs:[{r:'u',x:x.q||'Soal dari foto',th:x.th||''},{r:'a',x:(x.a||'')+((x.s||[]).length?'\n\n'+x.s.map(z=>'$$'+String(z).replace(/^\$+|\$+$/g,'')+'$$').join('\n\n'):'')}]}));saveC(c);localStorage.removeItem('sai_hist')}}catch{}})();
+const newC=()=>({id:Date.now(),t:new Date().toLocaleString('id-ID'),title:'',msgs:[]});
+let chat=newC(),pend=null,ctl=null,lastDel=null,tt=0;
+const isImg=v=>/^data:image\//.test(v||'');
+function draw(){const n=chat.msgs.length;$('thread').innerHTML=chat.msgs.map((m,i)=>m.r==='u'?`<div class="b u">${isImg(m.th)?`<img src="${m.th}" alt="">`:''}<div>${esc(m.x)}</div></div>`:`<div class="b a">${m.x?md(m.x):'<span class="status">Menjawab…</span>'}${m.x&&!(ctl&&i===n-1)?`<div><button class="cp" type="button" data-cp="${i}">Salin</button></div>`:''}</div>`).join('')}
+$('thread').onclick=e=>{const i=e.target.dataset&&e.target.dataset.cp;if(i!=null){try{navigator.clipboard.writeText(chat.msgs[i].x);e.target.textContent='Tersalin ✓'}catch{}}};
+function saveChat(){if(!chat.msgs.length)return;const c=loadC().filter(h=>h.id!==chat.id);c.unshift({id:chat.id,t:chat.t,title:chat.title,msgs:chat.msgs.map(({r,x,th})=>({r,x,th}))});saveC(c.slice(0,30));renderH()}
+function renderH(){const h=loadC(),el=$('hist');$('histClear').style.display=h.length?'':'none';$('histClear').textContent='Hapus semua';
+ el.innerHTML=h.length?h.map(x=>`<div class="h"><div class="hr"><div class="ht" data-open="${esc(x.id)}"><b>${esc(x.title||'Percakapan')}</b><small>${esc(x.t)} · ${Math.ceil(x.msgs.length/2)} tanya</small></div><button class="btn ghost" type="button" data-del="${esc(x.id)}">🗑 Hapus</button></div></div>`).join(''):'<div class="status">Belum ada riwayat.</div>'}
+function toast(){const t=$('toast');t.innerHTML='Dihapus <button type="button" data-undo="1">Urungkan</button>';t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>{t.style.display='none';lastDel=null},6000)}
+$('hist').onclick=e=>{const d=e.target.dataset||{},c=loadC();
+ if(d.del){const i=c.findIndex(x=>String(x.id)===d.del);if(i<0)return;lastDel={h:c[i],i};c.splice(i,1);saveC(c);renderH();toast()}
+ else if(e.target.closest('[data-open]')){const x=c.find(h=>String(h.id)===e.target.closest('[data-open]').dataset.open);if(x&&!ctl){chat=JSON.parse(JSON.stringify(x));draw();$('chatErr').textContent='';$('thread').scrollIntoView({behavior:'smooth'})}}};
+$('toast').onclick=e=>{if(e.target.dataset.undo&&lastDel){const c=loadC();c.splice(lastDel.i,0,lastDel.h);saveC(c);lastDel=null;renderH();$('toast').style.display='none'}};
+let armed=false;$('histClear').onclick=()=>{if(!armed){armed=true;$('histClear').textContent='Yakin? Ketuk lagi';setTimeout(()=>{armed=false;$('histClear').textContent='Hapus semua'},4000)}else{armed=false;saveC([]);renderH()}};
+$('newChat').onclick=()=>{if(ctl)ctl.abort();chat=newC();draw();$('chatErr').textContent=''};
+function setBusy(b){$('ask').textContent=b?'Stop':'Kirim'}
+function pick(e){const f=e.target.files[0];if(!f)return;
+ if(f.size>8*1024*1024){$('chatErr').textContent='Ukuran foto maksimal 8 MB.';return}
+ pend=f;$('thumb').src=URL.createObjectURL(f);$('thumb').style.display='block';e.target.value='';if(!$('question').value.trim())send()}
+$('camInput').onchange=pick;$('galInput').onchange=pick;
+$('ask').onclick=()=>ctl?ctl.abort():send();
+async function send(){
+ if(ctl)return;const q=$('question').value.trim();if(!q&&!pend)return;
+ $('chatErr').textContent='';
+ const um={r:'u',x:q||'Jawab soal pada foto ini.',th:'',im:null};
+ if(pend){um.th=await thumbOf(pend);um.im=await b64(pend)}
+ pend=null;$('thumb').style.display='none';$('question').value='';
+ if(!chat.title)chat.title=um.x.slice(0,60);
+ const am={r:'a',x:''};chat.msgs.push(um,am);ctl=new AbortController();setBusy(true);draw();$('thread').lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
+ const hist=chat.msgs.slice(0,-1).map(m=>m.r==='u'?{role:'user',content:[...(m.im?[{type:'image',source:{type:'base64',media_type:m.im.mimeType,data:m.im.data}}]:[]),{type:'text',text:m.x}]}:{role:'assistant',content:m.x});
+ let raf=0;
+ try{const r=await stream({system:SYS_C+(cfg.k==='teliti'?' Sebelum menjawab, hitung ulang hasilmu sekali lagi secara independen dan perbaiki bila ada kesalahan.':''),messages:hist,signal:ctl.signal,onDelta:t=>{am.x=t;if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}});
+  am.x=r.text+(r.cut?'\n\nJawaban terpotong karena batas panjang model. Ketik "lanjutkan" untuk meneruskan.':'')}
+ catch(e){if(e.name!=='AbortError')$('chatErr').textContent=e.message}
+ finally{ctl=null;setBusy(false);if(!am.x)chat.msgs.pop();draw();saveChat()}}
+renderH();draw();
+</script>
+</body></html>
